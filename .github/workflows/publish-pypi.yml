@@ -1,0 +1,68 @@
+name: Publish QF-BMF to PyPI
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: qfbmf-pypi
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'flytoee/QFBMF' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify archived release files
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+
+          def fetch(url):
+              request = Request(url, headers={"User-Agent": "QFBMF-release-check/1.0.3"})
+              with urlopen(request, timeout=45) as response:
+                  return response.read()
+
+          record = json.loads(fetch("https://zenodo.org/api/records/25727023"))
+          if record["doi"] != "10.5281/zenodo.25727023" or record["metadata"]["version"].lstrip("v") != "1.0.3":
+              raise ValueError("Zenodo DOI or version does not match")
+          expected = {
+              "qfbmf-1.0.3-py3-none-any.whl": "bb0a771f463a539e5506524e906e23527d4906c2517601af36dbbe9a39fce0d4",
+              "qfbmf-1.0.3.tar.gz": "c9774706d688864ea440b3c3428303234639af95b7c37cc4e0775ab7f3214acf",
+          }
+          files = {entry["key"]: entry for entry in record["files"]}
+          dist = Path("dist")
+          dist.mkdir()
+          for name, digest in expected.items():
+              release = fetch(f"https://github.com/flytoee/QFBMF/releases/download/v1.0.3/{name}")
+              entry = files[name]
+              archive = fetch(entry["links"].get("content") or entry["links"]["self"])
+              if release != archive or hashlib.sha256(release).hexdigest() != digest:
+                  raise ValueError(f"Distribution mismatch: {name}")
+              (dist / name).write_bytes(release)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-qfbmf-distributions
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/qfbmf/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-qfbmf-distributions
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
