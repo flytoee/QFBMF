@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=70.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qfbmf"
+version = "1.0.2"
+description = "Structure-aware Bayesian matrix factorization for incomplete plant trait matrices"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+]
+
+[project.scripts]
+qfbmf = "qfbmf.cli:main"
+
+[tool.setuptools]
+packages = ["qfbmf"]
+package-dir = {"" = "src"}
