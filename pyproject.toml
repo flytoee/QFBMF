@@ -1,13 +1,15 @@
 [build-system]
-requires = ["setuptools>=70.1"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "qfbmf"
-version = "1.0.2"
+version = "1.0.3"
 description = "Structure-aware Bayesian matrix factorization for incomplete plant trait matrices"
 readme = "README.md"
 requires-python = ">=3.10"
+license = "LicenseRef-QFBMF-Research-Use"
+license-files = ["LICENSE"]
 dependencies = [
   "numpy>=1.26",
   "pandas>=2.2",
@@ -15,6 +17,10 @@ dependencies = [
 
 [project.scripts]
 qfbmf = "qfbmf.cli:main"
+
+[project.urls]
+Repository = "https://github.com/flytoee/QFBMF"
+Releases = "https://github.com/flytoee/QFBMF/releases"
 
 [tool.setuptools]
 packages = ["qfbmf"]

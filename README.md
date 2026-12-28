@@ -13,11 +13,11 @@ the reconstruction for the caller to use.
 Use Python 3.10 or newer. Installation and examples are tested with Python 3.12.
 Only NumPy and pandas are required at runtime; no GPU is needed.
 
-Download the wheel from [Release 1.0.2](https://github.com/flytoee/QFBMF/releases/tag/v1.0.2)
+Download the wheel from [Release 1.0.3](https://github.com/flytoee/QFBMF/releases/tag/v1.0.3)
 and install it in a virtual environment:
 
 ~~~bash
-python -m pip install ./qfbmf-1.0.2-py3-none-any.whl
+python -m pip install ./qfbmf-1.0.3-py3-none-any.whl
 qfbmf --version
 ~~~
 
@@ -72,5 +72,7 @@ Cite the tagged release with the version used. GitHub exposes citation metadata 
 Integrating sample relationships and trait measurements for phenotype imputation
 in agriculture and forestry*.
 
-This repository makes the source available for inspection. An open-source license
-has not yet been selected.
+QF-BMF is source-available under the [QF-BMF Research Use License](LICENSE).
+Noncommercial research use is permitted. Commercial use and external
+redistribution of the original or modified software require prior written
+authorization. Contact Qianxi Qu or Qifu Luan for licensing inquiries.

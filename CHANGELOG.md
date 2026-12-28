@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3
+
+- Added the QF-BMF Research Use License and package metadata.
+- Kept the numerical imputation algorithm and interfaces unchanged from 1.0.2.
+
 ## 1.0.2
 
 - Added sample ID checks and marker-row alignment for the breeding CLI and

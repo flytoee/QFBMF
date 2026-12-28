@@ -27,7 +27,7 @@ def run(out):
     gap = before[target].isna()
     pd.testing.assert_frame_equal(after.mask(before.isna()), before, check_exact=True)
     assert np.isfinite(after[traits]).all().all()
-    assert meta["software_version"] == "1.0.2" and meta["calibration_applied"]
+    assert meta["software_version"] == "1.0.3" and meta["calibration_applied"]
     assert meta["visible_target_count"] == 10
     assert meta["alignment"]["markers"]["source_rows_0based"] == list(reversed(range(12)))
     assert meta["gaps"] == [{"row_0based": i, "id": key, "trait": target}

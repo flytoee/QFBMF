@@ -6,7 +6,7 @@ authors:
   - family-names: Qu
     given-names: Qianxi
     orcid: "https://orcid.org/0009-0005-4741-5670"
-version: "1.0.2"
+version: "1.0.3"
 repository-code: "https://github.com/flytoee/QFBMF"
 keywords:
   - phenotype imputation

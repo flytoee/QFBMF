@@ -228,7 +228,7 @@ def impute_pure_qfbmf_train_only(
     completed.index = posterior_sd.index = train_masked.index
     detail = {
         "method": "QF-BMF",
-        "software_version": "1.0.2",
+        "software_version": "1.0.3",
         "seed": int(seed),
         "target": target_col,
         "visible_target_count": int(frame[target_col].count()),
